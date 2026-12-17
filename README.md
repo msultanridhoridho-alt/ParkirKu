@@ -1,4 +1,3 @@
-
 # PARKIRKU — Smart Parking Management System
 
 **Final Project Pemrograman Berorientasi Objek (PBO)**
@@ -6,6 +5,86 @@
 Sekolah Tinggi Teknologi Terpadu Nurul Fikri  
 Program Studi Teknik Informatika  
 Tahun Akademik 2026/2027
+
+---
+
+## Profil Anggota Kelompok 18
+
+**Topik:** Simulasi Sistem Parkir Kendaraan (*ParkirKu — Smart Parking Management System*)
+
+| No | Nama | NIM | Peran | Fokus Utama |
+|---:|---|---|---|---|
+| 1 | Muhammad Sultan Ridho | 0110225099 | Ketua Kelompok & Core OOP | Arsitektur project, setup Maven/Git, layer `model`, dan pilar utama OOP |
+| 2 | Akmal Aditya Lokananta | 0110225115 | Database & Data Access | Desain `dbparkir.sql`, constraint, JDBC, `PreparedStatement`, DAO, CRUD, dan SQL JOIN |
+| 3 | Refaldi Rahman | 0110225167 | Business Logic & Testing | Logika masuk/keluar, perhitungan biaya, transaksi database, exception handling, dan pengujian |
+| 4 | Alfandi Panca Saputra | 0110225026 | GUI, Animasi & Simulasi | Antarmuka Java Swing/FlatLaf, denah 2D `Graphics2D`, simulasi otomatis, statistik, dan export CSV |
+| 5 | Hammad Wildan Hidayat | 0110225017 | Dokumentasi Pendukung | Pendataan teknologi, panduan instalasi, batasan sistem, dan kesimpulan |
+
+### Pembagian Tugas dan Materi Penjelasan
+
+#### 1. Muhammad Sultan Ridho (`0110225099`) — Ketua Kelompok & Core OOP
+- **Bagian yang Dikerjakan:**
+  - Koordinasi arsitektur project, konfigurasi Maven (`pom.xml`), struktur package, alur Git/GitHub, serta titik masuk utama aplikasi (`app/Main.java`).
+  - Perancangan dan implementasi seluruh class pada package `model` (`Kendaraan`, `Motor`, `Mobil`, `JenisKendaraan`, `SlotParkir`, `TarifParkir`, dan `TransaksiParkir`).
+  - Penerapan konsep inti OOP pada model data (encapsulation, constructor, inheritance, abstraction, polymorphism, method overriding, dan method overloading).
+- **Bagian Penjelasan (README / Presentasi):**
+  - **Bab 1** — Deskripsi Project
+  - **Bab 2** — Tujuan Pengembangan
+  - **Bab 5** — Struktur Project
+  - **Bab 6** — Arsitektur Aplikasi
+  - **Bab 7.1–7.6, 7.8–7.9** — Class & Object, Encapsulation, Constructor, Inheritance, Abstraction, Polymorphism, Method Overriding, dan Method Overloading
+
+#### 2. Akmal Aditya Lokananta (`0110225115`) — Database & Data Access
+- **Bagian yang Dikerjakan:**
+  - Perancangan skema PostgreSQL pada `dbparkir.sql` (5 tabel, 5 primary key, 6 foreign key, data awal 40 baris) beserta seluruh constraint termasuk partial unique index `slot_aktif`.
+  - Konfigurasi koneksi database menggunakan JDBC dan environment variable `DB_PASSWORD` pada `util/KoneksiDB.java`.
+  - Pembuatan interface dan implementasi pada package `dao` (`JenisKendaraanDao`, `KendaraanDao`, `SlotParkirDao`, `TarifParkirDao`, `TransaksiParkirDao` beserta kelas `*DaoImpl`, serta `ParkirGateDao`, `ResetParkirDao`, dan `LaporanParkirDao`).
+  - Implementasi `PreparedStatement`, `try-with-resources`, operasi CRUD lengkap (Kendaraan, Slot Parkir, Tarif Parkir), dan query laporan menggunakan SQL `JOIN` 5 tabel.
+- **Bagian Penjelasan (README / Presentasi):**
+  - **Bab 7.7** — Interface (studi kasus interface DAO)
+  - **Bab 8** — Implementasi Database & Entity Relationship Diagram (ERD)
+  - **Bab 9** — Database Constraint
+  - **Bab 10** — JDBC
+  - **Bab 11** — PreparedStatement
+  - **Bab 12** — Data Access Object (DAO)
+  - **Bab 13** — Implementasi CRUD
+  - **Bab 14** — SQL JOIN
+
+#### 3. Refaldi Rahman (`0110225167`) — Business Logic & Testing
+- **Bagian yang Dikerjakan:**
+  - Pengembangan logika bisnis kendaraan masuk dan keluar pada `service/ParkirService.java` (validasi nomor plat, pencegahan parkir ganda, pencarian slot otomatis, dan pengikatan tarif aktif).
+  - Implementasi perhitungan durasi (`Duration`) dan total biaya parkir menggunakan `BigDecimal` dengan pembulatan ke atas dan minimum 1 jam.
+  - Pengaturan database transaction (`setAutoCommit(false)`, `commit()`, `rollback()`, `FOR UPDATE`) serta exception handling pada alur layanan dan database.
+  - Pembuatan dan pelaksanaan pengujian manual (`TestModel`, `TestDao`, `TestDaoParkir`, `TestDaoTransaksi`, dan `TestParkirService`) serta verifikasi skenario error handling.
+- **Bagian Penjelasan (README / Presentasi):**
+  - **Bab 7.10** — Exception Handling
+  - **Bab 15** — Logika Bisnis Aplikasi (Kendaraan Masuk & Keluar)
+  - **Bab 16** — Perhitungan Biaya Parkir
+  - **Bab 17** — Database Transaction
+  - **Bab 22** — Pengujian Aplikasi & Skenario Uji
+
+#### 4. Alfandi Panca Saputra (`0110225026`) — GUI, Animasi & Simulasi
+- **Bagian yang Dikerjakan:**
+  - Perancangan antarmuka desktop Java Swing dengan tema modern FlatLaf pada package `ui` (Dashboard, Gate Control, Master Data, navigasi `CardLayout`, `SwingWorker`, dan `Timer`).
+  - Pembuatan visualisasi denah parkir 2D dan animasi kendaraan menggunakan `Graphics2D` pada `ui/ParkingMapPanel.java` (20 slot: A01–A10 Motor, B01–B10 Mobil).
+  - Pengembangan fitur simulasi otomatis pada `service/SimulasiService.java` yang terintegrasi dengan `ui/DashboardParkir.java` (plat berawalan `SIM`, rasio aktivitas masuk 60% dan keluar 40%).
+  - Pengembangan `ui/LaporanParkirPanel.java`, mencakup statistik transaksi, grafik pendapatan 7 hari terakhir berbasis `Graphics2D`, filter/pencarian (`TableRowSorter` & `RowFilter`), serta export laporan ke CSV.
+- **Bagian Penjelasan (README / Presentasi):**
+  - **Bab 4** — Fitur Aplikasi (sekaligus alur demo antarmuka)
+  - **Bab 18** — Graphical User Interface (GUI)
+  - **Bab 19** — Animasi dan Simulasi
+  - **Bab 20** — Statistik dan Export Laporan
+
+#### 5. Hammad Wildan Hidayat (`0110225017`) — Dokumentasi Pendukung
+- **Bagian yang Dikerjakan:**
+  - Pendataan daftar teknologi dan tools yang digunakan selama pengembangan project.
+  - Penyusunan panduan instalasi dan langkah menjalankan aplikasi di lingkungan lokal.
+  - Pencatatan batasan sistem versi saat ini serta penyusunan bagian penutup/kesimpulan pada dokumentasi project.
+- **Bagian Penjelasan (README / Presentasi):**
+  - **Bab 3** — Teknologi yang Digunakan
+  - **Bab 21** — Cara Menjalankan Aplikasi
+  - **Bab 23** — Batasan Sistem
+  - **Bab 24** — Kesimpulan
 
 ---
 
